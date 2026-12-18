@@ -20,6 +20,8 @@ This project is a template for starting a new Flutter app. The folder structure,
 
 This README explains how the template works and why it is built this way. The full list of rules is in [`CLAUDE.md`](CLAUDE.md).
 
+The decisions behind the template are also told in an article (in Turkish): [Her Teknik Kararın Bir Nedeni Olmalı: Flutter Clean Architecture](https://ozlemkayaa.medium.com/her-teknik-karar%C4%B1n-bir-nedeni-olmal%C4%B1-flutter-clean-architecture-9e1722058833).
+
 ---
 
 ## Contents

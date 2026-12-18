@@ -20,6 +20,8 @@ Bu proje, yeni bir Flutter uygulamasına başlamak için hazırlanmış bir şab
 
 Bu README, şablonun nasıl çalıştığını ve bu şekilde yapılandırılmasının nedenlerini açıklar. Kuralların tam listesi [`CLAUDE.md`](CLAUDE.md) dosyasındadır.
 
+Şablonun arkasındaki kararları anlatan tanıtım yazısı: [Her Teknik Kararın Bir Nedeni Olmalı: Flutter Clean Architecture](https://ozlemkayaa.medium.com/her-teknik-karar%C4%B1n-bir-nedeni-olmal%C4%B1-flutter-clean-architecture-9e1722058833).
+
 ---
 
 ## İçindekiler
