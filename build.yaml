@@ -1,0 +1,18 @@
+# Code generation is scoped so build_runner only reads the files a builder
+# actually needs. Regenerate with ./scripts/generate.sh (never edit *.gr.dart
+# or *.freezed.dart).
+targets:
+  $default:
+    builders:
+      auto_route_generator:auto_route_generator:
+        generate_for:
+          - lib/app/features/presentation/**/view/*_view.dart
+      auto_route_generator:auto_router_generator:
+        generate_for:
+          - lib/app/common/router/app_router.dart
+      # Models and cubit states. A state is a `part of` its cubit, so the
+      # generated part belongs to the cubit file (home_cubit.freezed.dart).
+      freezed:freezed:
+        generate_for:
+          - lib/app/features/data/models/*_model.dart
+          - lib/app/features/presentation/**/cubit/*_cubit.dart

@@ -1,0 +1,7 @@
+# core başka projeye kopyalanabilsin diye kendi içinde relative import kullanır.
+include: ../../analysis_options.yaml
+
+linter:
+  rules:
+    always_use_package_imports: false
+    prefer_relative_imports: true

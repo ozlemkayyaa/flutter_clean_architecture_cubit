@@ -1,0 +1,117 @@
+name: app_architecture
+description: "Flutter Clean Architecture template: Cubit, get_it, auto_route, Dio network layer, secure token storage, Hive cache, light/dark theme system."
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # CODE GENERATION
+  freezed_annotation: ^3.1.0
+
+  # NETWORK
+  connectivity_plus: ^7.3.2
+  dio: ^5.11.1
+
+  # LOCALIZATION
+  intl: ^0.20.3
+
+  # ROUTING
+  auto_route: ^11.2.0
+
+  # STATE MANAGEMENT
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+
+  # STORAGE
+  flutter_secure_storage: ^11.2.0
+  hive_ce: ^2.25.0
+  hive_ce_flutter: ^2.6.2
+
+  # UI
+  flutter_svg: ^2.6.0
+  gap: ^3.1.0
+  material_ui: ^1.13.0
+  vector_graphics: ^1.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # CODE GENERATION
+  auto_route_generator: ^10.7.0
+  build_runner: ^2.16.2
+  flutter_gen_runner: ^5.15.1
+  freezed: ^4.0.3
+  vector_graphics_compiler: ^1.3.9
+
+  # LINT
+  very_good_analysis: ^11.1.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - path: assets/icons/
+      transformers:
+        - package: vector_graphics_compiler
+    - assets/images/
+    - assets/fonts/OFL.txt
+
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+
+# flutter_gen turns assets/ and the fonts above into typed access
+# (Assets.icons.settings, Assets.images.appLogo, FontFamily.plusJakartaSans) in
+# lib/app/common/gen/. Every option is written out with its value so the
+# choices are visible; run ./scripts/generate.sh after changing one.
+flutter_gen:
+  output: lib/app/common/gen/
+  line_length: 80 # width of the generated code (default: the formatter's page_width)
+  parse_metadata: false # true: images and SVGs carry their `size`, read from the file
+
+  integrations:
+    image: true # PNG/JPG/WebP/GIF → AssetGenImage: .image(), .provider(), .path
+    flutter_svg: true # SVG → SvgGenImage: .svg(); `.vec` when compiled (see assets above)
+    lottie: false # Lottie JSON → LottieGenImage: .lottie(); add the lottie package first
+    rive: false # .riv → RiveGenImage; add the rive package first
+
+  images:
+    parse_animation: false # true: GIF/WebP carry `animation` (frame count, duration)
+
+  assets:
+    enabled: true
+    outputs:
+      class_name: Assets
+      style: dot-delimiter # Assets.icons.settings; camel-case: Assets.iconsSettings; snake-case: Assets.icons_settings
+      directory_path_enabled: false # true: every folder class gets `path` ('assets/icons')
+      package_parameter_enabled: false # true: in an asset package, getters pass `package:`
+    exclude: [] # globs left out of Assets, e.g. assets/**/*.md
+
+  fonts:
+    enabled: true
+    outputs:
+      class_name: FontFamily
+      package_parameter_enabled: false # true: in a font package, names become packages/<name>/<family>
+
+  colors:
+    enabled: true
+    inputs: [] # Android-style colors.xml files → ColorName; this template keeps colors in AppColors
+    outputs:
+      class_name: ColorName

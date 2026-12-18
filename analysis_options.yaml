@@ -1,0 +1,39 @@
+# Analyzer + lint ayarları.
+#
+# Temel: `very_good_analysis` (strict-casts, strict-inference, strict-raw-types
+# dahil ~220 kural). Burada yalnızca template'in bilerek farklı yaptığı yerler
+# var; bir kuralı kapatmadan önce gerekçesini buraya yaz.
+#
+# Import kuralı lint ile zorlanır:
+#   - lib/app/**  → package import (always_use_package_imports)
+#   - lib/core/** → relative import, başka projeye kopyalanabilsin diye
+#                   (lib/core/analysis_options.yaml)
+
+include: package:very_good_analysis/analysis_options.yaml
+
+formatter:
+  trailing_commas: preserve
+
+analyzer:
+  errors:
+    close_sinks: info # VGA kapatıyor; StreamController'lar kapatılmalı (NoNetworkCubit.close)
+
+  exclude:
+    - lib/app/common/gen/**
+    - "**/*.g.dart"
+    - "**/*.gr.dart"
+    - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+linter:
+  rules:
+    public_member_api_docs: false # `///` yalnızca bir sözleşme ya da gerekçe yazar (CLAUDE.md)
+    unnecessary_type_name_in_constructor: false # `new _();` kurucu sözdizimine geçiş ekip kararı
+    sort_pub_dependencies: false # pubspec bağımlılıkları amaca göre gruplu
+    use_decorated_box: true # VGA'da yok: sadece decoration için Container yerine DecoratedBox

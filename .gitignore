@@ -1,0 +1,67 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# ---- Template rules ----------------------------------------------------------
+# Everything from here down is added to the .gitignore of every app made from
+# this template (tool/apply_template.dart). Flutter's defaults stay above.
+
+# VS Code: the shared launch configurations and tasks are committed; personal
+# settings stay local.
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Local secrets never belong in the repo. config/*.json is committed and is
+# compiled into the app, so it holds public configuration only.
+.env
+.env.*
+
+# Claude Code personal settings and notes (shared rules live in CLAUDE.md)
+.claude/settings.local.json
+CLAUDE.local.md

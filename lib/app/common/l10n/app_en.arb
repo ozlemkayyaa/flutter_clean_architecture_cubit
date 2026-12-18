@@ -1,0 +1,32 @@
+{
+  "@@locale": "en",
+  "appName": "App Architecture",
+  "languageName": "English",
+  "@languageName": {
+    "description": "This language's own name, shown in the language picker."
+  },
+  "homeTitle": "Home",
+  "settingsTitle": "Settings",
+  "settingsTheme": "Theme",
+  "settingsLanguage": "Language",
+  "settingsLicenses": "Licenses",
+  "themeModeSystem": "System",
+  "themeModeLight": "Light",
+  "themeModeDark": "Dark",
+  "languageSystem": "Device language",
+  "examplesEmpty": "Nothing here yet",
+  "showingCachedData": "Couldn't refresh. Showing saved data.",
+  "noInternetConnection": "No internet connection",
+  "requestTimedOut": "The request timed out",
+  "serverNotConfigured": "No server address is set yet",
+  "serverError": "The server could not handle the request",
+  "notFound": "The requested item was not found",
+  "sessionExpired": "Your session has expired",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "deleteConfirmTitle": "Delete this item?",
+  "cacheWriteError": "Changes could not be saved on this device",
+  "unknownError": "Something went wrong",
+  "startupError": "The app couldn't start. Please close it and open it again."
+}

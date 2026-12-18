@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          # Pinned: a new stable changes the formatter and the lints. Raise it
+          # on purpose, together with the code it asks to change.
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generated code is committed and up to date
+        run: ./scripts/generate.sh && git diff --exit-code
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed $(ls -d lib test tool 2>/dev/null)
+      - run: flutter analyze
+      - run: dart pub global activate hottest ^0.2.0
+      - name: Restore the hottest cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/hottest
+          key: hottest-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            hottest-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}-
+            hottest-${{ runner.os }}-
+      - run: hottest
+      - name: Save the hottest cache
+        uses: actions/cache/save@v4
+        if: always() && github.ref == 'refs/heads/main'
+        with:
+          path: ~/.cache/hottest
+          key: hottest-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}-${{ github.run_id }}
