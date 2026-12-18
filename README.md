@@ -65,13 +65,13 @@ Run the commands in order:
 cd ~/projects
 
 # 2. Download the template
-git clone https://github.com/ozlemkayyaa/app_architecture.git
+git clone https://github.com/ozlemkayyaa/flutter_clean_architecture_cubit.git
 
 # 3. Create your app (use your own values instead of shop and com.mycompany)
 flutter create --org com.mycompany --platforms=ios,android shop
 
 # 4. Go into the template folder and download its packages
-cd app_architecture
+cd flutter_clean_architecture_cubit
 flutter pub get
 
 # 5. Apply the template to your app
@@ -86,8 +86,8 @@ When you are done, the folders look like this:
 
 ```
 projects/
-├── app_architecture/   # The template. You don't need to change it; reuse it for your next project.
-└── shop/               # Your app. From now on, you work in this folder.
+├── flutter_clean_architecture_cubit/   # The template. You don't need to change it; reuse it for your next project.
+└── shop/                               # Your app. From now on, you work in this folder.
 ```
 
 ### 3. What do the names in the commands mean?

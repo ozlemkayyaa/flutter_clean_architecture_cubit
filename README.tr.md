@@ -65,13 +65,13 @@ Komutları aşağıdaki sırayla çalıştır:
 cd ~/projeler
 
 # 2. Şablonu indir
-git clone https://github.com/ozlemkayyaa/app_architecture.git
+git clone https://github.com/ozlemkayyaa/flutter_clean_architecture_cubit.git
 
 # 3. Kendi uygulamanı oluştur (shop ve com.sirketim yerine kendi bilgilerini yaz)
 flutter create --org com.sirketim --platforms=ios,android shop
 
 # 4. Şablon klasörüne geç ve paketleri indir
-cd app_architecture
+cd flutter_clean_architecture_cubit
 flutter pub get
 
 # 5. Şablonu kendi uygulamana uygula
@@ -86,8 +86,8 @@ flutter run --dart-define-from-file=config/development.json
 
 ```
 projeler/
-├── app_architecture/   # Şablon. Değiştirmen gerekmez, sonraki projelerde yine kullanırsın.
-└── shop/               # Senin uygulaman. Bundan sonra bu klasörde çalışırsın.
+├── flutter_clean_architecture_cubit/   # Şablon. Değiştirmen gerekmez, sonraki projelerde yine kullanırsın.
+└── shop/                               # Senin uygulaman. Bundan sonra bu klasörde çalışırsın.
 ```
 
 ### 3. Komutlardaki adlar ne anlama geliyor?
