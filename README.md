@@ -226,7 +226,7 @@ The template follows Clean Architecture for a practical reason: each kind of cha
 
 Layers cost files, so the template keeps them as thin as each feature allows. A repository always exists, because it is the cubit's only door to data. A datasource exists only when the repository combines sources: Example has a remote and a local datasource because it mixes the network with the cache, while the settings repository talks to the cache directly.
 
-The rules that hold the layers together are checked by `test/architecture/conventions_test.dart`: a view never imports a datasource, the data layer never imports the presentation layer, a cubit never does UI work. A broken rule fails the tests, and CI with them, instead of waiting for a reviewer to notice.
+The rules that hold the layers together are checked by `test/architecture/conventions_test.dart`: a view never imports a datasource, the data layer never imports the presentation layer, a cubit never does UI work. A broken rule fails the tests, and CI with them, instead of waiting for a reviewer to notice. How these tests are written, and where they fall short, is told in an article (in Turkish): [Flutter’da Mimari Kuralları Testlerle Korumak](https://ozlemkayaa.medium.com/flutterda-mimari-kurallar%C4%B1-testlerle-korumak-e235ecb4dfb4).
 
 ### One request, from the screen to the server and back
 

@@ -226,7 +226,7 @@ Her katman yalnızca kendisinden bir alt katmanla iletişim kurar:
 
 Katmanlar dosya sayısını artırır. Bu nedenle şablon, her feature'da katmanları olabildiğince yalın tutar. Repository her zaman vardır, çünkü cubit'in veriye açılan tek kapısıdır. Datasource ise yalnızca repository birden fazla kaynağı birleştiriyorsa eklenir: Example network'ü cache ile birleştirdiği için bir remote ve bir local datasource'a sahiptir; settings repository'si ise doğrudan cache ile konuşur.
 
-Katmanları bir arada tutan kurallar `test/architecture/conventions_test.dart` dosyasındaki testlerle kontrol edilir: view datasource import etmez, data katmanı presentation katmanını import etmez, cubit arayüz işi yapmaz. Bir kural ihlal edildiğinde bunun kod incelemesinde fark edilmesini beklemek gerekmez; ilgili testler başarısız olur ve CI süreci de başarısızlıkla sonuçlanır.
+Katmanları bir arada tutan kurallar `test/architecture/conventions_test.dart` dosyasındaki testlerle kontrol edilir: view datasource import etmez, data katmanı presentation katmanını import etmez, cubit arayüz işi yapmaz. Bir kural ihlal edildiğinde bunun kod incelemesinde fark edilmesini beklemek gerekmez; ilgili testler başarısız olur ve CI süreci de başarısızlıkla sonuçlanır. Bu testlerin nasıl yazıldığını ve sınırlarını anlatan yazı: [Flutter’da Mimari Kuralları Testlerle Korumak](https://ozlemkayaa.medium.com/flutterda-mimari-kurallar%C4%B1-testlerle-korumak-e235ecb4dfb4).
 
 ### Bir isteğin yolu: ekrandan sunucuya ve geri
 
