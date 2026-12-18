@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the template or in apply_template.dart does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got. Paste the error output if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. flutter create --org com.example --platforms=ios,android shop
+        2. dart run tool/apply_template.dart ../shop
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - The template as cloned
+        - tool/apply_template.dart
+        - A project created with the tool
+    validations:
+      required: true
+  - type: textarea
+    id: flutter
+    attributes:
+      label: Output of flutter --version
+      render: shell
+    validations:
+      required: true

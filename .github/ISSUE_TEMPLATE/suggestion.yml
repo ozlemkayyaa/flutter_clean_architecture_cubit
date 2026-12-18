@@ -1,0 +1,21 @@
+name: Suggestion
+description: A change to the template, or a different approach to one of its decisions
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The README gives the reason for each decision. Some pieces are left to the app on purpose: a sign-in screen, a crash reporter, Firebase, a store version gate in code, and versions for other state management libraries.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: The case where the current approach falls short. A concrete example helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What do you suggest?
+    validations:
+      required: true

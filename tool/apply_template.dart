@@ -3,8 +3,10 @@
 //   flutter create --org com.example --platforms=ios,android my_app
 //   dart run tool/apply_template.dart ../my_app
 //
-// It copies lib/, test/, assets/, config/, scripts/, .vscode/, .github/, docs/
-// and the root config files (.gitattributes and l10n.yaml included), appends
+// It copies lib/, test/, assets/, config/, scripts/, .vscode/, docs/, the CI
+// workflow (.github/workflows/; the template's own contributing, security and
+// issue files stay behind) and the root config files (.gitattributes and
+// l10n.yaml included), appends
 // the template's section of .gitignore, puts the template's `flutter:` (assets,
 // fonts, localization) and `flutter_gen:` sections into pubspec.yaml, rewrites
 // `package:<template>/` to the target's package name, names the root widgets
@@ -27,7 +29,7 @@ const List<String> _directories = [
   'config',
   'scripts',
   '.vscode',
-  '.github',
+  '.github/workflows',
   'docs',
 ];
 const List<String> _files = [
